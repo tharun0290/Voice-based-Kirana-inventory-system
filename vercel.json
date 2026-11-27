@@ -1,12 +1,17 @@
 {
-  "installCommand": "npm install",
-  "buildCommand": "cd frontend && npm ci && npm run build",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm --prefix frontend ci",
+  "buildCommand": "npm --prefix frontend run build",
   "outputDirectory": "frontend/dist",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index" },
-    { "source": "/assets/uploads/(.*)", "destination": "/api/index" }
-  ],
-  "functions": {
-    "api/index.py": { "maxDuration": 60, "includeFiles": "backend/**" }
-  }
+    {
+      "source": "/api/:path*",
+      "destination": "https://voice-based-kirana-inventory-backend.onrender.com/api/:path*"
+    },
+    {
+      "source": "/assets/uploads/:path*",
+      "destination": "https://voice-based-kirana-inventory-backend.onrender.com/assets/uploads/:path*"
+    }
+  ]
 }

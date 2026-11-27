@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Plus, Minus, TrendingUp, Search, Package, Upload, Trash2 } from 'lucide-react';
+import { productImageUrl } from '../services/api';
 import { TRANSLATIONS } from '../utils/translations';
 
 export default function InventoryGrid({
@@ -104,7 +105,7 @@ export default function InventoryGrid({
               >
                 <div className="relative aspect-square bg-stone-100/70 overflow-hidden flex items-center justify-center p-3">
                   <img
-                    src={currentImage}
+                    src={productImageUrl(currentImage)}
                     alt={primaryName}
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                     onError={(e) => {

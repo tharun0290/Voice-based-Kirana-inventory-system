@@ -91,6 +91,14 @@ Open: **http://localhost:5173**
 
 ---
 
+## Deploy to Vercel and Render
+
+- Deploy the FastAPI backend on Render using the root `render.yaml` blueprint. Confirm that `/api/health` returns `healthy`.
+- Deploy the frontend on Vercel. With the repository root selected, Vercel proxies `/api/*` and uploaded product images to the Render hostname in `vercel.json`.
+- If the Vercel project uses `frontend` as its root, set `VITE_API_BASE` to the Render service URL followed by `/api` before building. This variable also overrides the API URL for a root-based build.
+
+The free Render blueprint uses temporary storage for the demo inventory and uploads.
+
 ## 🧪 Automated Test Suite
 
 Run the comprehensive unit test suite covering health checks, inventory listing, greedy recommendation algorithms, voice intents, clarification flows, and camera vision commands:

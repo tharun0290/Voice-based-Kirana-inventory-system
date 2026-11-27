@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { saveProviderSettings } from '../services/api';
 import { X, ExternalLink, Sparkles, Cpu, CheckCircle2 } from 'lucide-react';
 
 export default function ApiKeyModal({
@@ -16,13 +17,9 @@ export default function ApiKeyModal({
     setIsSaving(true);
     setStatusMsg('');
     try {
-      const res = await fetch('/api/settings/key', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          nvidia_api_key: nvidiaKey.trim() || undefined,
-          gemini_api_key: geminiKey.trim() || undefined
-        })
+      const res = await saveProviderSettings({
+        nvidia_api_key: nvidiaKey.trim() || undefined,
+        gemini_api_key: geminiKey.trim() || undefined
       });
       const data = await res.json();
       if (res.ok) {

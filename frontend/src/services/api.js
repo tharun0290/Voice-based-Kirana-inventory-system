@@ -1,5 +1,18 @@
 const API_BASE = import.meta.env.VITE_API_BASE || '/api';
 
+export function productImageUrl(path) {
+  if (!path?.startsWith('/assets/uploads/')) return path;
+  return new URL(path, new URL(API_BASE, window.location.origin)).href;
+}
+
+export function saveProviderSettings(settings) {
+  return fetch(`${API_BASE}/settings/key`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(settings)
+  });
+}
+
 export async function fetchHealth() {
   const res = await fetch(`${API_BASE}/health`);
   if (!res.ok) throw new Error('Health check failed');

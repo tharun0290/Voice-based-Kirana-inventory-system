@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, X, Volume2, ShoppingCart, ArrowLeft, BrainCircuit } from 'lucide-react';
-import { speakText, adjustStock } from '../services/api';
+import { speakText, adjustStock, productImageUrl } from '../services/api';
 import { TRANSLATIONS } from '../utils/translations';
 import confetti from 'canvas-confetti';
 
@@ -295,7 +295,7 @@ export default function RecommendationModal({
                             <tr key={item.product_id} className="hover:bg-amber-50/50 transition-colors">
                               <td className="p-3 flex items-center gap-2.5">
                                 <img
-                                  src={item.image_url}
+                                  src={productImageUrl(item.image_url)}
                                   alt={localizedName}
                                   className="w-9 h-9 rounded-lg object-cover bg-stone-100 border border-stone-200 shrink-0"
                                   onError={(e) => { e.target.src = '/assets/products/unknown.png'; }}
